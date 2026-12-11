@@ -17,6 +17,13 @@
       "label": "Send values on start",
       "newLine": true
     },
+    "invalidReadingsHint": {
+      "type": "staticText",
+      "text": "Some readings are misconfigured (marked red). Fix or delete them to be able to save.",
+      "newLine": true,
+      "style": { "color": "#d32f2f", "fontWeight": "bold" },
+      "hidden": "const filled = (v) => typeof v === 'string' && v.trim() !== ''; return !((data.readingsWrite || []).some((r) => !filled(r.localId) || /[*?]/.test(r.localId) || !filled(r.remoteId)) || (data.readingsRead || []).some((r) => !filled(r.localId) || !/^[a-zA-Z0-9_-]+(\\.[a-zA-Z0-9_-]+)*$/.test(r.localId) || !filled(r.remoteId)));"
+    },
     "divider": {
       "type": "divider",
       "label": "Divider",
@@ -31,12 +38,18 @@
           "type": "objectId",
           "attr": "localId",
           "label": "(local) ioBroker Object ID",
-          "customFilter": { "type": ["state"], "common": { "type": "number" } }
+          "customFilter": { "type": ["state"], "common": { "type": "number" } },
+          "validator": "return typeof data.localId === \"string\" && data.localId.trim() !== \"\" && !/[*?]/.test(data.localId)",
+          "validatorErrorText": "Object ID is required and must not contain wildcards",
+          "validatorNoSaveOnError": true
         },
         {
           "type": "text",
           "attr": "remoteId",
-          "label": "(remote) Device ID"
+          "label": "(remote) Device ID",
+          "validator": "return typeof data.remoteId === \"string\" && data.remoteId.trim() !== \"\"",
+          "validatorErrorText": "Device ID is required",
+          "validatorNoSaveOnError": true
         },
         {
           "type": "checkbox",
@@ -108,7 +121,10 @@
         {
           "type": "text",
           "attr": "remoteId",
-          "label": "(remote) Device ID"
+          "label": "(remote) Device ID",
+          "validator": "return typeof data.remoteId === \"string\" && data.remoteId.trim() !== \"\"",
+          "validatorErrorText": "Device ID is required",
+          "validatorNoSaveOnError": true
         },
         {
           "type": "text",

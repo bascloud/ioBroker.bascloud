@@ -18,5 +18,9 @@
   "Read Interval Unit": "Read Interval Unit",
   "Minutes": "Minutes",
   "Hours": "Hours",
-  "Days": "Days"
+  "Days": "Days",
+  "Some readings are misconfigured (marked red). Fix or delete them to be able to save.": "Some readings are misconfigured (marked red). Fix or delete them to be able to save.",
+  "Object ID is required and must not contain wildcards": "Object ID is required and must not contain wildcards",
+  "Device ID is required": "Device ID is required",
+  "Found invalid keys in Variable Name": "Found invalid keys in Variable Name"
 }

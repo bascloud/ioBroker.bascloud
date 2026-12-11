@@ -18,5 +18,9 @@
     "Read Interval Unit": "Чтение интервальной единицы",
     "Minutes": "Минуты",
     "Hours": "Часы",
-    "Days": "Дни"
+    "Days": "Дни",
+    "Some readings are misconfigured (marked red). Fix or delete them to be able to save.": "Некоторые показания настроены неверно (отмечены красным). Исправьте или удалите их, чтобы сохранить.",
+    "Object ID is required and must not contain wildcards": "ID объекта обязателен и не должен содержать подстановочные знаки",
+    "Device ID is required": "ID устройства обязателен",
+    "Found invalid keys in Variable Name": "Недопустимые символы в имени переменной"
 }

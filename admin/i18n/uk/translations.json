@@ -18,5 +18,9 @@
     "Read Interval Unit": "Одиниця інтервалу читання",
     "Minutes": "хвилин",
     "Hours": "години",
-    "Days": "днів"
+    "Days": "днів",
+    "Some readings are misconfigured (marked red). Fix or delete them to be able to save.": "Деякі показники налаштовано неправильно (позначено червоним). Виправте або видаліть їх, щоб зберегти.",
+    "Object ID is required and must not contain wildcards": "ID об’єкта обов’язковий і не повинен містити символи підстановки",
+    "Device ID is required": "ID пристрою обов’язковий",
+    "Found invalid keys in Variable Name": "Недопустимі символи в імені змінної"
 }

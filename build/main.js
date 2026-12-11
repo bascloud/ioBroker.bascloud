@@ -42,7 +42,13 @@ class Bascloud extends utils.Adapter {
    */
   async onReady() {
     import_axios.default.defaults.timeout = 5e3;
-    if (this.config.readingsWrite) {
+    this.config.readingsWrite = (this.config.readingsWrite || []).filter(
+      (reading) => this.isValidReading(reading, "write", true)
+    );
+    this.config.readingsRead = (this.config.readingsRead || []).filter(
+      (reading) => this.isValidReading(reading, "read", false)
+    );
+    if (this.config.readingsWrite.length) {
       this.config.readingsWrite.forEach(async (reading) => {
         readingsWrite[reading.localId] = reading;
         readingsWrite[reading.localId].lastValueTransmitted = true;
@@ -67,7 +73,7 @@ class Bascloud extends utils.Adapter {
     } else {
       console.warn("No readingsWrite defined");
     }
-    if (this.config.readingsRead) {
+    if (this.config.readingsRead.length) {
       this.config.readingsRead.forEach(async (reading) => {
         readingsRead[reading.localId] = reading;
         let intervalTimeout = reading.interval * 1e3 * 60;
@@ -109,6 +115,28 @@ class Bascloud extends utils.Adapter {
         this.bascloudTransmitNoCache(key);
       });
     }
+  }
+  /**
+   * Checks a configured reading row and logs a warning if it is skipped
+   */
+  isValidReading(reading, kind, rejectWildcards) {
+    var _a, _b;
+    const localId = typeof (reading == null ? void 0 : reading.localId) === "string" ? reading.localId.trim() : "";
+    const remoteId = typeof (reading == null ? void 0 : reading.remoteId) === "string" ? reading.remoteId.trim() : "";
+    let reason;
+    if (!localId)
+      reason = "no local id configured";
+    else if (rejectWildcards && /[*?]/.test(localId))
+      reason = "wildcards are not supported";
+    else if (!remoteId)
+      reason = "no remote device id configured";
+    if (reason) {
+      this.log.warn(
+        `skipping ${kind} reading "${(_a = reading == null ? void 0 : reading.localId) != null ? _a : ""}" -> "${(_b = reading == null ? void 0 : reading.remoteId) != null ? _b : ""}": ${reason}`
+      );
+      return false;
+    }
+    return true;
   }
   /**
    * Is called when adapter shuts down - callback has to be called under any circumstances!

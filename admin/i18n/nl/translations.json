@@ -18,5 +18,9 @@
     "Read Interval Unit": "Lees Intervaleenheid",
     "Minutes": "Minuten",
     "Hours": "Uur",
-    "Days": "Dagen"
+    "Days": "Dagen",
+    "Some readings are misconfigured (marked red). Fix or delete them to be able to save.": "Sommige meetwaarden zijn onjuist geconfigureerd (rood gemarkeerd). Corrigeer of verwijder ze om te kunnen opslaan.",
+    "Object ID is required and must not contain wildcards": "Object-ID is verplicht en mag geen jokertekens bevatten",
+    "Device ID is required": "Apparaat-ID is verplicht",
+    "Found invalid keys in Variable Name": "Ongeldige tekens in de variabelenaam"
 }

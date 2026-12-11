@@ -18,5 +18,9 @@
     "Read Interval Unit": "Leer unidad de intervalo",
     "Minutes": "Minutos",
     "Hours": "Horas",
-    "Days": "Días"
+    "Days": "Días",
+    "Some readings are misconfigured (marked red). Fix or delete them to be able to save.": "Algunas lecturas están mal configuradas (marcadas en rojo). Corríjalas o elimínelas para poder guardar.",
+    "Object ID is required and must not contain wildcards": "El ID de objeto es obligatorio y no debe contener comodines",
+    "Device ID is required": "El ID del dispositivo es obligatorio",
+    "Found invalid keys in Variable Name": "Caracteres no válidos en el nombre de la variable"
 }

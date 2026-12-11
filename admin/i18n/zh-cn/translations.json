@@ -18,5 +18,9 @@
     "Read Interval Unit": "读取间隔单位",
     "Minutes": "分钟",
     "Hours": "小时",
-    "Days": "天"
+    "Days": "天",
+    "Some readings are misconfigured (marked red). Fix or delete them to be able to save.": "部分读数配置有误（已用红色标记）。请修正或删除后再保存。",
+    "Object ID is required and must not contain wildcards": "对象 ID 为必填项，且不能包含通配符",
+    "Device ID is required": "设备 ID 为必填项",
+    "Found invalid keys in Variable Name": "变量名中包含无效字符"
 }

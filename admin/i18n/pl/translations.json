@@ -18,5 +18,9 @@
     "Read Interval Unit": "Przeczytaj jednostkę interwału",
     "Minutes": "Minuty",
     "Hours": "godziny",
-    "Days": "Dni"
+    "Days": "Dni",
+    "Some readings are misconfigured (marked red). Fix or delete them to be able to save.": "Niektóre odczyty są nieprawidłowo skonfigurowane (oznaczone na czerwono). Popraw je lub usuń, aby móc zapisać.",
+    "Object ID is required and must not contain wildcards": "Identyfikator obiektu jest wymagany i nie może zawierać symboli wieloznacznych",
+    "Device ID is required": "Identyfikator urządzenia jest wymagany",
+    "Found invalid keys in Variable Name": "Nieprawidłowe znaki w nazwie zmiennej"
 }

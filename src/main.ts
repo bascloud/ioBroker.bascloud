@@ -62,8 +62,18 @@ class Bascloud extends utils.Adapter {
     // Initialize your adapter here
     axios.defaults.timeout = 5000
 
+    // Drop incomplete rows (e.g. an empty row added in the admin UI): an empty
+    // localId would subscribe to ALL states of the system ('*'), and wildcard
+    // ids can not be mapped back to a reading
+    this.config.readingsWrite = (this.config.readingsWrite || []).filter(
+      (reading) => this.isValidReading(reading, 'write', true)
+    )
+    this.config.readingsRead = (this.config.readingsRead || []).filter(
+      (reading) => this.isValidReading(reading, 'read', false)
+    )
+
     // Subscribe to all write readings
-    if (this.config.readingsWrite) {
+    if (this.config.readingsWrite.length) {
       this.config.readingsWrite.forEach(async (reading) => {
         readingsWrite[reading.localId] = reading
         readingsWrite[reading.localId].lastValueTransmitted = true
@@ -91,7 +101,7 @@ class Bascloud extends utils.Adapter {
     }
 
     // Subscribe to all read readings
-    if (this.config.readingsRead) {
+    if (this.config.readingsRead.length) {
       this.config.readingsRead.forEach(async (reading) => {
         readingsRead[reading.localId] = reading
         let intervalTimeout = reading.interval * 1000 * 60 // default to minutes
@@ -138,6 +148,32 @@ class Bascloud extends utils.Adapter {
         this.bascloudTransmitNoCache(key)
       })
     }
+  }
+
+  /**
+   * Checks a configured reading row and logs a warning if it is skipped
+   */
+  private isValidReading(
+    reading: { localId?: string | null; remoteId?: string | null },
+    kind: 'write' | 'read',
+    rejectWildcards: boolean
+  ): boolean {
+    const localId =
+      typeof reading?.localId === 'string' ? reading.localId.trim() : ''
+    const remoteId =
+      typeof reading?.remoteId === 'string' ? reading.remoteId.trim() : ''
+    let reason: string | undefined
+    if (!localId) reason = 'no local id configured'
+    else if (rejectWildcards && /[*?]/.test(localId))
+      reason = 'wildcards are not supported'
+    else if (!remoteId) reason = 'no remote device id configured'
+    if (reason) {
+      this.log.warn(
+        `skipping ${kind} reading "${reading?.localId ?? ''}" -> "${reading?.remoteId ?? ''}": ${reason}`
+      )
+      return false
+    }
+    return true
   }
 
   /**
