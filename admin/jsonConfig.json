@@ -101,7 +101,7 @@
           "type": "text",
           "attr": "localId",
           "label": "(local) Variable Name",
-          "validator": "return data.localId !== null && data.localId.search(/[^a-zA-Z0-9-_]+/) === -1",
+          "validator": "return !!data.localId && /^[a-zA-Z0-9_-]+(\\.[a-zA-Z0-9_-]+)*$/.test(data.localId)",
           "validatorErrorText": "Found invalid keys in Variable Name",
           "validatorNoSaveOnError": true
         },
